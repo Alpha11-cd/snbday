@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe8ef">
+  <meta name="description" content="A birthday surprise, made just for you.">
+  <title>A birthday surprise for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="birthday-app" id="birthday-app">
+    <div class="hearts-background" id="hearts-background" aria-hidden="true"></div>
+    <div class="screen-counter" id="screen-counter" aria-live="polite">01 <span>/ 08</span></div>
+
+    <section class="scene scene-welcome active" data-scene="0" aria-labelledby="welcome-title">
+      <div class="welcome-inner">
+        <p class="tiny-note"><span>✦</span> A LITTLE SURPRISE FOR YOU <span>✦</span></p>
+        <div class="welcome-cake" aria-hidden="true">
+          <span class="welcome-sparkle sparkle-left">✧</span>
+          <span class="welcome-sparkle sparkle-right">✦</span>
+          <div class="welcome-flame"></div><div class="welcome-candle"></div>
+          <div class="welcome-icing"><i></i><i></i><i></i></div>
+          <div class="welcome-cake-layer"></div>
+          <div class="welcome-plate"></div>
+        </div>
+        <p class="script-label">today is all about you</p>
+        <h1 class="welcome-heading" id="welcome-title">Happy Birthday,<br><em id="birthday-name">HER NAME</em></h1>
+        <p class="welcome-copy">I made you a little something. Ready?</p>
+        <button class="button button-main" data-next type="button">Open your surprise <span>♥</span></button>
+        <p class="date-label" id="birthday-date" hidden></p>
+      </div>
+      <span class="decor decor-hello" aria-hidden="true">✷</span>
+      <span class="decor decor-heart-one" aria-hidden="true">♡</span>
+      <span class="decor decor-heart-two" aria-hidden="true">♥</span>
+    </section>
+
+    <section class="scene scene-question" data-scene="1" aria-labelledby="question-title" hidden>
+      <div class="scene-inner question-inner">
+        <p class="eyebrow">BEFORE WE BEGIN</p>
+        <img class="birthday-illustration" id="question-illustration" src="/images/birthday-bears.png" alt="Two cute friends celebrating Sanvi’s birthday together with a cake and candle" fetchpriority="high">
+        <p class="script-label">the best part is still coming</p>
+        <h2 class="scene-title" id="question-title">Are you excited<br>for what’s next?</h2>
+        <div class="answer-row" id="answer-row">
+          <button class="button button-main answer-yes" data-next type="button">Yes, absolutely!</button>
+          <button class="button button-soft answer-no" id="answer-no" type="button">Nope</button>
+        </div>
+        <p class="playful-reply" id="playful-reply" aria-live="polite"></p>
+      </div>
+      <span class="decor decor-question" aria-hidden="true">✿</span>
+    </section>
+
+    <section class="scene scene-balloons" data-scene="2" aria-labelledby="balloon-title" hidden>
+      <div class="scene-inner balloon-inner">
+        <p class="eyebrow">A TINY BIRTHDAY GAME</p>
+        <h2 class="scene-title" id="balloon-title">Pop all 4 balloons</h2>
+        <p class="scene-description">Tap each one and see what happens.</p>
+        <p class="balloon-score" id="balloon-score" aria-live="polite">0 <span>of</span> 4 popped</p>
+        <div class="balloon-field" id="balloon-field">
+          <button class="balloon balloon-pink" type="button" aria-label="Pop balloon 1"><span>♡</span><i></i></button>
+          <button class="balloon balloon-rose" type="button" aria-label="Pop balloon 2"><span>✦</span><i></i></button>
+          <button class="balloon balloon-peach" type="button" aria-label="Pop balloon 3"><span>♡</span><i></i></button>
+          <button class="balloon balloon-lilac" type="button" aria-label="Pop balloon 4"><span>✧</span><i></i></button>
+        </div>
+        <p class="balloon-hint">A little tap is all it takes <span>♡</span></p>
+      </div>
+    </section>
+
+    <section class="scene scene-cake" data-scene="3" aria-labelledby="cake-title" hidden>
+      <div class="scene-inner cake-inner">
+        <p class="eyebrow">A WISH IS WAITING</p>
+        <h2 class="scene-title" id="cake-title">Blow the candle,<br><em class="name-inline">HER NAME</em></h2>
+        <p class="scene-description" id="cake-instruction">Tap the little flame to blow it out.</p>
+        <button class="birthday-cake" id="birthday-cake" type="button" aria-label="Blow out the candle">
+          <span class="cake-flame" id="cake-flame"><i></i></span>
+          <span class="cake-candle"></span>
+          <span class="cake-frosting"><i></i><i></i><i></i><i></i></span>
+          <span class="cake-top-layer"></span><span class="cake-bottom-layer"></span>
+          <span class="cake-plate"></span>
+        </button>
+        <button class="button button-main cake-continue" id="cake-continue" data-next type="button" hidden>Close your eyes &amp; make a wish <span>♡</span></button>
+      </div>
+      <span class="decor cake-star-a" aria-hidden="true">✧</span>
+      <span class="decor cake-star-b" aria-hidden="true">✦</span>
+    </section>
+
+    <section class="scene scene-bouquet" data-scene="4" aria-labelledby="bouquet-title" hidden>
+      <div class="falling-lilies" id="falling-lilies" aria-hidden="true"></div>
+      <div class="scene-inner bouquet-inner">
+        <p class="eyebrow">A BUNCH OF LOVE</p>
+        <h2 class="scene-title" id="bouquet-title">Your Lily Bouquet</h2>
+        <p class="scene-description">A few little reminders, bundled just for you.</p>
+        <div class="bouquet-stage">
+          <div class="bouquet-messages" id="bouquet-messages" aria-label="Birthday messages"></div>
+          <img class="lily-bouquet-image" id="bouquet-image" src="/images/lily-bouquet.png" alt="A full cluster of pink lilies wrapped in white paper and tied with a soft peach bow">
+          <svg class="lily-bouquet" hidden aria-hidden="true" viewBox="0 0 300 300">
+            <defs>
+              <linearGradient id="paper" x2="0.9" y2="1"><stop stop-color="#fffefa"/><stop offset=".58" stop-color="#f8f2f1"/><stop offset="1" stop-color="#e6cdd1"/></linearGradient>
+              <linearGradient id="paper-fold" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#e8dadd"/></linearGradient>
+              <linearGradient id="stem" x2="1" y2="1"><stop stop-color="#829573"/><stop offset="1" stop-color="#59715e"/></linearGradient>
+              <radialGradient id="lily-petal" cx=".42" cy=".35"><stop stop-color="#fff5ed"/><stop offset=".58" stop-color="#f4b7c5"/><stop offset="1" stop-color="#d87591"/></radialGradient>
+              <radialGradient id="lily-throat" cx=".45" cy=".25"><stop stop-color="#fff1d2"/><stop offset=".55" stop-color="#f5c29e"/><stop offset="1" stop-color="#e78ea3"/></radialGradient>
+            </defs>
+            <path d="M69 111Q149 143 231 111L267 160 219 275H81L33 160z" fill="#e5c4ca" opacity=".8"/>
+            <path d="M72 107Q150 142 228 107L263 157 215 272H85L37 157z" fill="url(#paper)" stroke="#e1d2d1" stroke-width="1.7"/>
+            <path d="M72 107Q117 137 151 143L111 272H85L37 157z" fill="url(#paper-fold)" stroke="#eee1df" stroke-width="1"/>
+            <path d="M228 107Q183 137 149 143L189 272H215L263 157z" fill="#fffdfa" stroke="#eee1df" stroke-width="1"/>
+            <path d="M150 143L150 272" fill="none" stroke="#e8d9d7" stroke-width="1.5"/>
+            <path d="M148 137l-22 98m26-98 9 102m-4-95 37 81m-44-78-53 77m70-67 42 57m-66-58-14-55m8 54 22-53m-31 60-55-39m64 35 64-41" fill="none" stroke="url(#stem)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M126 202q-38-44-48-9 24 24 48 9m-3 15q32-45 47-15-22 28-47 15m26-39q28-37 47-12-19 28-47 12m-27 4q-38-30-47 0 24 19 47 0m28 25q36-34 51-6-22 22-51 6" fill="#91aa83"/>
+            <path d="M142 185q-39-22-35 9 24 13 35-9m-3 24q39-28 47-1-26 19-47 1m-28 1q-33-14-36 11 22 11 36-11m74 2q32-19 40 4-21 17-40-4" fill="#a5b88d"/>
+            <g id="lily-master" class="lily-bloom" transform="translate(149 115)">
+              <g fill="url(#lily-petal)" stroke="#d97993" stroke-width="1.3" stroke-linejoin="round">
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(60)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(120)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(180)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(240)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(300)"/>
+              </g>
+              <path d="M0 7Q-8-4-7-15Q0-10 7-15Q8-4 0 7z" fill="url(#lily-throat)" stroke="#e49b85" stroke-width="1"/>
+              <g fill="none" stroke="#dba46f" stroke-linecap="round" stroke-width="1.5">
+                <path d="M-2 2Q-8-7-9-18"/><path d="M0 2Q0-8 0-20"/><path d="M2 2Q8-7 9-18"/>
+              </g>
+              <g fill="#e1a868"><circle cx="-9" cy="-18" r="2"/><circle cy="-20" r="2"/><circle cx="9" cy="-18" r="2"/></g>
+              <g fill="#c86683" opacity=".8"><circle cx="-5" cy="-27" r="1.4"/><circle cx="5" cy="-30" r="1.3"/><circle cx="0" cy="-36" r="1.2"/></g>
+            </g>
+            <g class="lily-bloom" transform="translate(82 151) scale(.72)">
+              <g fill="url(#lily-petal)" stroke="#d97993" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(60)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(120)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(180)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(240)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(300)"/>
+              </g>
+              <path d="M0 7Q-8-4-7-15Q0-10 7-15Q8-4 0 7z" fill="url(#lily-throat)"/>
+              <g fill="none" stroke="#dba46f" stroke-width="2"><path d="M-2 2Q-8-7-9-18"/><path d="M0 2Q0-8 0-20"/><path d="M2 2Q8-7 9-18"/></g>
+              <g fill="#e1a868"><circle cx="-9" cy="-18" r="2.5"/><circle cy="-20" r="2.5"/><circle cx="9" cy="-18" r="2.5"/></g>
+            </g>
+            <g class="lily-bloom" transform="translate(213 143) scale(.68)">
+              <g fill="url(#lily-petal)" stroke="#d97993" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(60)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(120)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(180)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(240)"/>
+                <path d="M0 5C-9-5-17-22-11-39C-7-51 5-49 10-38C18-21 9-5 0 5z" transform="rotate(300)"/>
+              </g>
+              <path d="M0 7Q-8-4-7-15Q0-10 7-15Q8-4 0 7z" fill="url(#lily-throat)"/>
+              <g fill="none" stroke="#dba46f" stroke-width="2"><path d="M-2 2Q-8-7-9-18"/><path d="M0 2Q0-8 0-20"/><path d="M2 2Q8-7 9-18"/></g>
+              <g fill="#e1a868"><circle cx="-9" cy="-18" r="2.5"/><circle cy="-20" r="2.5"/><circle cx="9" cy="-18" r="2.5"/></g>
+            </g>
+            <use href="#lily-master" transform="translate(21 62) scale(.6)"/>
+            <use href="#lily-master" transform="translate(100 62) scale(.6)"/>
+            <use href="#lily-master" transform="translate(49 33) scale(.48)"/>
+            <use href="#lily-master" transform="translate(107 33) scale(.48)"/>
+            <g transform="translate(119 91) rotate(-23)">
+              <path d="M0 26Q-11 10 0-15Q11 10 0 26z" fill="#edb1bd" stroke="#d97993" stroke-width="1.5"/>
+              <path d="M0 24V-7" stroke="#fff0e8" stroke-width="2"/>
+            </g>
+            <g transform="translate(189 99) rotate(24)">
+              <path d="M0 24Q-10 9 0-14Q10 9 0 24z" fill="#efb6c0" stroke="#d97993" stroke-width="1.5"/>
+              <path d="M0 22V-6" stroke="#fff0e8" stroke-width="2"/>
+            </g>
+            <path d="M146 251Q119 270 99 294Q128 283 151 256z" fill="#b52d43" stroke="#982338" stroke-width="1"/>
+            <path d="M153 252Q180 273 204 294Q176 284 149 257z" fill="#c33c50" stroke="#982338" stroke-width="1"/>
+            <path d="M150 250Q119 230 119 246Q121 260 149 256Q177 260 181 246Q181 230 150 250z" fill="#cf4658" stroke="#a72b40" stroke-width="1.5"/>
+            <path d="M150 250Q127 235 127 246Q130 255 150 253Q170 255 173 246Q173 235 150 250z" fill="#e36b70"/>
+            <path d="M142 251Q128 265 144 261Q153 258 150 251Q150 258 160 261Q173 265 158 251z" fill="#bd3146" stroke="#982338" stroke-width="1"/>
+            <path d="M83 267q67 12 134 0" fill="none" stroke="#d8c6c6" stroke-width="1.5"/>
+            <circle cx="69" cy="125" r="3" fill="#f1bd86"/><circle cx="230" cy="112" r="3" fill="#f1bd86"/><path d="M238 173l3 6m-3-6 6-1" stroke="#d27c90" stroke-width="2"/>
+          </svg>
+        </div>
+        <button class="button button-main" data-next type="button">Continue <span>♡</span></button>
+      </div>
+    </section>
+
+    <section class="scene scene-memories" data-scene="5" aria-labelledby="memories-title" hidden>
+      <div class="scene-inner memories-inner">
+        <p class="eyebrow">LITTLE THINGS, BIG FEELINGS</p>
+        <h2 class="scene-title" id="memories-title">Some Sweet Moments</h2>
+        <p class="scene-description">A few snapshots I hope always make you smile.</p>
+        <div class="memory-gallery" id="memory-gallery"></div>
+        <button class="button button-main" data-next type="button">One more thing <span>♡</span></button>
+      </div>
+    </section>
+
+    <section class="scene scene-main-letter" data-scene="6" aria-labelledby="main-letter-title" hidden>
+      <div class="scene-inner main-letter-inner">
+        <p class="eyebrow">A MESSAGE FROM MY HEART</p>
+        <h2 class="scene-title" id="main-letter-title">A little note, just for you</h2>
+        <p class="scene-description" id="letter-instruction">Tap the envelope when you’re ready.</p>
+        <button class="big-envelope" id="big-envelope" type="button" aria-label="Open the birthday letter">
+          <span class="envelope-letter" aria-hidden="true">A note for you</span>
+          <span class="envelope-fold"></span><span class="envelope-body"></span>
+          <span class="envelope-heart">♥</span>
+        </button>
+        <article class="main-letter-paper" id="main-letter-paper" hidden>
+          <span class="paper-flower" aria-hidden="true">✿</span>
+          <h3 id="main-letter-heading"></h3>
+          <div class="main-letter-copy" id="main-letter-copy"></div>
+          <button class="button button-main letter-continue" data-next type="button">Keep going <span>♡</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene scene-gift" data-scene="7" aria-labelledby="gift-title" hidden>
+      <div class="scene-inner gift-inner">
+        <p class="eyebrow">A LITTLE EXTRA MAGIC</p>
+        <h2 class="scene-title" id="gift-title">One Last Thing...</h2>
+        <p class="scene-description" id="gift-instruction">There’s one more surprise with your name on it.</p>
+        <button class="gift-box" id="gift-box" type="button" aria-label="Open the birthday gift">
+          <span class="gift-photo-pop"><img id="final-surprise-photo" src="/images/final-surprise.webp" alt="A childhood photo of Sanvi"></span>
+          <span class="gift-lid"><i></i></span>
+          <span class="gift-body"><i class="gift-ribbon"></i></span>
+          <span class="gift-bow"></span>
+          <span class="gift-spark gift-spark-one">✦</span><span class="gift-spark gift-spark-two">✧</span>
+        </button>
+        <div class="surprise-card" id="surprise-card" hidden>
+          <span class="surprise-star" aria-hidden="true">✦</span>
+          <h3 id="surprise-heading"></h3>
+          <div id="surprise-copy"></div>
+          <p class="ending-note">made with love, just for you <span>♥</span></p>
+        </div>
+      </div>
+      <span class="decor decor-last" aria-hidden="true">♡</span>
+    </section>
+  </main>
+</body>
+</html>
